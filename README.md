@@ -1,5 +1,7 @@
 # dsh-advisor
 
+[![CI](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+
 > 给 DeepSeek Harness（DSH）的主模型配一位独立的顾问：按需审阅、按步数 / 时间主动审阅，或由顾问主导决策。
 
 `dsh-advisor` 在对话框下方放一个「🎓 顾问」胶囊，并在 **设置 → 顾问模式** 提供全局默认值。它不另起 Multi-Agent：只在关键节点用独立的模型调用做旁路审阅或直接回答，不打断主流程、不带工具、不占用主对话的用量统计。
@@ -30,6 +32,8 @@
 | ![dock and advice card](./docs/screenshots/dock-advice.png) | ![advisor dialog](./docs/screenshots/model-picker.png) |
 
 ![Settings → 顾问模式](./docs/screenshots/settings.png)
+
+> **npm 同名包提示**：npm 上的 `dsh-advisor` 是另一个项目（omp advisor 移植）。本仓库通过 GitHub 分发，请按下面的 GitHub / 本地路径方式安装，不要只写包名。
 
 ## 安装
 
