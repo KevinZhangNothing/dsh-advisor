@@ -1,0 +1,60 @@
+{
+  "name": "dsh-advisor",
+  "version": "0.1.0",
+  "description": "Independent AI advisor & consultant mode for DeepSeek Harness: per-session advisor model picker below the composer, global defaults in Settings, auto/step/time sidecar review and consultant-led mode.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.3.0-rc.5 <1.0.0-0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "advisor",
+    "consultant",
+    "review",
+    "plugin"
+  ],
+  "author": "Kevin Zhang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevinZhangNothing/dsh-advisor.git"
+  },
+  "homepage": "https://github.com/KevinZhangNothing/dsh-advisor#readme",
+  "bugs": {
+    "url": "https://github.com/KevinZhangNothing/dsh-advisor/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:coverage": "node --test --experimental-test-coverage test/*.test.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

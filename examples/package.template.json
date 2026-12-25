@@ -1,0 +1,35 @@
+{
+  "name": "dsh-advisor",
+  "version": "0.1.0",
+  "description": "Independent AI advisor & consultant mode for DeepSeek Harness: per-session advisor model picker below composer, global defaults in Settings, auto/step/time review and consultant-led mode.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.0-0 <1.0.0-0"
+  },
+  "keywords": ["dsh", "deepseek-harness", "advisor", "consultant", "review"],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

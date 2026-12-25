@@ -1,0 +1,11 @@
+# dsh-advisor bundle patch — mounts the Host plugin.
+# These values only seed a fresh install. Runtime defaults edited in
+# 设置 → 顾问模式 are stored in ~/.dsh/advisor/settings.json and win over this file.
+# Per-session state always wins and is stored independently under ~/.dsh/advisor/sessions/.
+- insert:
+    - id: dsh-advisor
+      name: dsh-advisor
+      config:
+        defaultEnabled: false
+        defaultModel: null
+        defaultIntervention: auto

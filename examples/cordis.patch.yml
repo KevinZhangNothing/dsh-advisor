@@ -1,0 +1,10 @@
+# dsh-advisor bundle patch：挂载 Host 端插件。
+# 仅提供初始 bundle 默认值；运行时用户在「设置 → 顾问模式」中的修改写入 ~/.dsh/advisor/settings.json，
+# 优先级高于这里的初始值，无需重启 DSH。
+- insert:
+    - id: dsh-advisor
+      name: 'dsh-advisor'
+      config:
+        defaultEnabled: false
+        defaultModel: null
+        defaultIntervention: auto
