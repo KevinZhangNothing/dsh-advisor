@@ -27,6 +27,12 @@ const licenseText = readFileSync(join(root, 'LICENSE'), 'utf8')
 if (!licenseText.startsWith('MIT + No Capture License (MITNC-1.1)')) fail('LICENSE must be MITNC-1.1')
 if (!licenseText.includes('Copyright (c) 2026 Kevin Zhang')) fail('LICENSE copyright holder missing')
 if (pkg.license !== 'SEE LICENSE IN LICENSE') fail('package.json license should point at LICENSE (SEE LICENSE IN LICENSE)')
+{
+  const stateSource = readFileSync(join(root, 'lib/core/state.js'), 'utf8')
+  if (!stateSource.includes("createRequire(import.meta.url)") || !stateSource.includes("require('../../package.json').version")) {
+    fail('lib/core/state.js VERSION must be derived from package.json')
+  }
+}
 for (const file of ['README.md', 'README.en.md']) {
   if (!readFileSync(join(root, file), 'utf8').includes('MITNC-1.1')) fail(file + ' must name the MITNC-1.1 license')
 }

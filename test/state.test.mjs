@@ -4,10 +4,15 @@ import { mkdtempSync, readFileSync, writeFileSync, existsSync, statSync, mkdirSy
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
-  DEFAULTS, AdvisorError, createSessionFromGlobal, normalizeLoadedGlobal, normalizeLoadedSession,
+  DEFAULTS, VERSION, AdvisorError, createSessionFromGlobal, normalizeLoadedGlobal, normalizeLoadedSession,
   validateGlobalPatch, validateModelRef, validateSessionPatch, modelLabelOf, LIMITS,
 } from '../lib/core/state.js'
 import { AdvisorStore } from '../lib/core/store.js'
+
+test('runtime VERSION follows package.json (API ping and settings metadata cannot drift)', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.equal(VERSION, pkg.version)
+})
 
 function temp() {
   const dir = mkdtempSync(join(tmpdir(), 'dsh-advisor-state-'))
