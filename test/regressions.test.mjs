@@ -221,11 +221,14 @@ test('P0-3: timeout covers capability lookup and frees the in-flight slot (step 
   const e = runnerEnv()
   e.llm.resolveModelInfo = () => new Promise(() => {})
   try {
+    // Keep the event loop referenced while the runner's unref'd timeout timer fires (Node 22).
+    const keepAlive = setTimeout(() => {}, 5000)
     const started = Date.now()
     const res = await e.runner.run({ sessionId: 's1', transcript: 'USER', trigger: 'step', timeoutMs: 80 })
     assert.equal(res.status, 'timeout')
     assert.ok(Date.now() - started < 1000)
     assert.equal(e.runner.inflight.size, 0)
+    clearTimeout(keepAlive)
   } finally { e.cleanup() }
 })
 
@@ -360,4 +363,3 @@ test('P0-2: if DSH drops the teardown model selection, the next bind still resto
     } finally { next.dispose() }
   } finally { e.cleanup() }
 })
-

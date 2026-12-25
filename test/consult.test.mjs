@@ -120,6 +120,9 @@ test('timeout aborts the stream and returns status=timeout promptly', async () =
     })
   })() })
   try {
+    // The runner's timeout timer is unref'd; hold the event loop open (Node 22
+    // otherwise reports the pending promise as cancelledByParent).
+    const keepAlive = setTimeout(() => {}, 5000)
     const started = Date.now()
     const result = await e.runner.run({ sessionId: 's1', transcript: 'USER', trigger: 'time', timeoutMs: 80 })
     assert.equal(result.status, 'timeout')
@@ -127,6 +130,7 @@ test('timeout aborts the stream and returns status=timeout promptly', async () =
     assert.match(result.message, /超时/)
     assert.ok(Date.now() - started < 1000)
     assert.equal(e.runner.inflight.size, 0)
+    clearTimeout(keepAlive)
   } finally { e.cleanup() }
 })
 
@@ -138,11 +142,13 @@ test('caller cancellation returns cancelled and clears in-flight state', async (
   })() })
   try {
     const controller = new AbortController()
+    const keepAlive = setTimeout(() => {}, 5000)
     const promise = e.runner.run({ sessionId: 's1', transcript: 'USER', trigger: 'auto', callerSignal: controller.signal })
     setTimeout(() => controller.abort(), 30)
     const result = await promise
     assert.equal(result.status, 'cancelled')
     assert.equal(e.runner.inflight.size, 0)
+    clearTimeout(keepAlive)
   } finally { e.cleanup() }
 })
 
