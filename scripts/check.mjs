@@ -23,6 +23,13 @@ for (const field of ['name', 'version', 'description', 'license', 'repository', 
   if (!pkg[field]) fail('package.json is missing ' + field)
 }
 if (!existsSync(join(root, 'docs', 'dev', 'api-0.3.0.md'))) fail('missing API contract notes')
+const licenseText = readFileSync(join(root, 'LICENSE'), 'utf8')
+if (!licenseText.startsWith('MIT + No Capture License (MITNC-1.1)')) fail('LICENSE must be MITNC-1.1')
+if (!licenseText.includes('Copyright (c) 2026 Kevin Zhang')) fail('LICENSE copyright holder missing')
+if (pkg.license !== 'SEE LICENSE IN LICENSE') fail('package.json license should point at LICENSE (SEE LICENSE IN LICENSE)')
+for (const file of ['README.md', 'README.en.md']) {
+  if (!readFileSync(join(root, file), 'utf8').includes('MITNC-1.1')) fail(file + ' must name the MITNC-1.1 license')
+}
 
 const sources = [
   'lib/index.js', 'lib/client.js', 'lib/consult.js', 'lib/agent-control.js', 'lib/messages.js',

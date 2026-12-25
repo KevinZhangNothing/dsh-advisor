@@ -1,8 +1,8 @@
 {
   "name": "dsh-advisor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Independent AI advisor & consultant mode for DeepSeek Harness: per-session advisor model picker below the composer, global defaults in Settings, auto/step/time sidecar review and consultant-led mode.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

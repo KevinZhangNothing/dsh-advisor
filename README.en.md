@@ -1,12 +1,14 @@
 # dsh-advisor
 
-[![CI](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![CI](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml) [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 
 [简体中文](./README.md) | English
 
 > An independent advisor for the main model in DeepSeek Harness (DSH): on-demand review, step- or time-based review, or a consultant-led decision.
 
 `dsh-advisor` adds a **🎓 顾问 (Advisor)** pill under the composer and a **Settings → 顾问模式** page for global defaults. It does not start a multi-agent system: an independent model call reviews key moments or answers direct questions without interrupting the main run, without tools, and without consuming the main conversation's token accounting.
+
+> License: from v0.1.1 this project uses [MITNC-1.1](./LICENSE) (source-available, not OSI open source; see "License" below).
 
 Built for **DSH 0.3.0-rc.5** (desktop / web), Node.js ≥ 22.19.
 
@@ -144,4 +146,9 @@ The browser-driven scripts are local acceptance aids and are not committed; the 
 
 ## License
 
-[MIT](./LICENSE)
+Starting with **v0.1.1**, this project is licensed under the [MIT + No Capture License 1.1 (MITNC-1.1)](./LICENSE) — **source-available, not OSI open source**. The license text comes from [the-shop/mitnc v1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE), with only the copyright holder replaced by the project author.
+
+- For individuals, companies, researchers and almost everyone else, MIT-style rights are preserved: use, modify, merge, publish, distribute, sublicense and sell; you may also send your copy to any AI tool for your own purposes.
+- Excluded are only AI labs and their controlled groups that train general-purpose/foundation models on public third-party works **and** either (i) block or degrade lawful public research while keeping an internal model unrestricted, or (ii) offer a frontier model only to invitation-only, vetted, government-selected or exclusive-partner groups without substantially equivalent public terms. Rights return after 30 consecutive publicly verifiable days of cure.
+- This is not a blanket "no AI" license: ordinary AI use is unaffected; it targets the "No Capture" conduct above. It is incompatible with GPL/AGPL and OSI-only ecosystems; GitHub reports it as Other.
+- **The v0.1.0 git tag and published tarball remain MIT** — granted permissions cannot be revoked. Versions from v0.1.1 onward use MITNC-1.1.

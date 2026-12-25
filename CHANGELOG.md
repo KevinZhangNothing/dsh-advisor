@@ -2,6 +2,14 @@
 
 All notable changes to `dsh-advisor` are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-25
+
+### Changed
+
+- Relicensed from MIT to the **MIT + No Capture License 1.1 (MITNC-1.1)** — source-available, not OSI open source. Its conduct-based exclusion targets AI labs that train on public work while restricting public research or VIP-gating frontier access; everyone else keeps MIT-style rights. See [LICENSE](./LICENSE).
+- The v0.1.0 tag and its published tarball remain MIT; granted permissions are not revoked. Versions from 0.1.1 onward use MITNC-1.1.
+- Added a complete English README and a README-language switch; documented the screenshot manifest (`screenshots.json`) for DSH market storefronts; added the `dsh-plugin` repository topic.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

@@ -1,12 +1,14 @@
 # dsh-advisor
 
-[![CI](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![CI](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml) [![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 
 简体中文 | [English](./README.en.md)
 
 > 给 DeepSeek Harness（DSH）的主模型配一位独立的顾问：按需审阅、按步数 / 时间主动审阅，或由顾问主导决策。
 
 `dsh-advisor` 在对话框下方放一个「🎓 顾问」胶囊，并在 **设置 → 顾问模式** 提供全局默认值。它不另起 Multi-Agent：只在关键节点用独立的模型调用做旁路审阅或直接回答，不打断主流程、不带工具、不占用主对话的用量统计。
+
+> 许可证：从 v0.1.1 起为 [MITNC-1.1](./LICENSE)（source-available，非 OSI 开源；详见文末「许可证」）。
 
 适配 **DSH 0.3.0-rc.5**（桌面端 / Web），Node.js ≥ 22.19。
 
@@ -128,7 +130,12 @@ lib/client.js           Dock + 设置页（React.createElement，无 JSX）
 
 ## 许可证
 
-[MIT](./LICENSE)
+从 **v0.1.1** 起，本项目采用 [MIT + No Capture License 1.1（MITNC-1.1）](./LICENSE) —— **source-available，非 OSI 开源**。许可证原文来自 [the-shop/mitnc v1.1](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)，仅将版权人替换为本项目作者。
+
+- 对个人、公司、研究者等绝大多数使用者，保留 MIT 式授权：可自由使用、修改、分发、商用、转售；也允许把自己的副本交给任意 AI 工具为自己使用。
+- 仅排除同时满足两项的 AI 实验室及其关联实体：用公开第三方作品训练通用 / 基础模型，**且**（纵向）对公众封锁或降级正当研究而内部模型不受限，或（横向）把前沿模型仅提供给邀请制 / 政府筛选 / 独家伙伴群体而不以公开条款向公众提供等价能力。公开、可验证地终止该行为并持续 30 天后权利自动恢复。
+- 它不是「禁止所有 AI」的协议：普通 AI 使用不受影响，只针对上述「No Capture」行为。与 GPL / AGPL 及 OSI-only 生态不兼容；GitHub 将其识别为 Other。
+- **v0.1.0 的 git tag 与已发布 tarball 仍是 MIT**，已授予的许可不可撤回；从 v0.1.1 起的新版本采用 MITNC-1.1。
 
 ## 实测记录（2026-12-25，DSH 0.3.0-rc.5，macOS）
 
