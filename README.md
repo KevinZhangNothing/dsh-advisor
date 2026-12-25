@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/KevinZhangNothing/dsh-advisor/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 
+简体中文 | [English](./README.en.md)
+
 > 给 DeepSeek Harness（DSH）的主模型配一位独立的顾问：按需审阅、按步数 / 时间主动审阅，或由顾问主导决策。
 
 `dsh-advisor` 在对话框下方放一个「🎓 顾问」胶囊，并在 **设置 → 顾问模式** 提供全局默认值。它不另起 Multi-Agent：只在关键节点用独立的模型调用做旁路审阅或直接回答，不打断主流程、不带工具、不占用主对话的用量统计。
@@ -118,9 +120,9 @@ lib/client.js           Dock + 设置页（React.createElement，无 JSX）
 
 - 仅支持 DSH 0.3.0-rc.5 及以上的 0.3.x（在 0.3.0-rc.5 的独立 `advisor-live` Web profile（由同一 desktop-host CLI 启动）与真实模型上实测）；0.2.x 需要改回旧插槽/模型 API，本仓库不支持。
 - 仅 Web 设置面：没有 TUI/CLI 界面；`dsh --profile web` 与桌面端可用。
-- 无图片选择 UI（跟随会话里的图片附件）；无多语言 UI（中文界面，英文文档骨架）。
+- 无图片选择 UI（跟随会话里的图片附件）；界面为中文，另提供英文 README。
 - 时间模式的最小间隔为 15 秒，用 `agent.inject` 在下一步消费；若本轮已结束则建议仅保留在卡片中并标注过期。
-- 首席顾问主导不设为新会话默认（需在具体会话明确选择，且必须先选明确模型）；只读阶段放行的是已知只读工具名 / `read_*`、`list_*` 等前缀，其余一律拒绝，交接回执行模型后恢复全部权限。
+- 首席顾问主导不设为新会话默认（需在具体会话明确选择，且必须先选明确模型）；只读阶段按显式白名单放行（`read` / `glob` / `grep` / `terminal_read` / `timeline_*` 等），白名单之外一律拒绝；交接回执行模型后恢复全部权限。
 - 单会话同一时刻只允许一个自动审阅；直接问顾问与自动审阅互不阻塞（各自独立 key），但同一类会跳过并提示。
 - 统计的是进程内累计（重启归零）；不写 metrics 指标文件。
 
@@ -143,4 +145,3 @@ lib/client.js           Dock + 设置页（React.createElement，无 JSX）
 - **按需**：真实会话的 request header 中可见已注册的 `advisor` 工具（35 个工具中的一个）。
 
 > 这些浏览器驱动脚本只用于本地验收，未放进仓库；仓库内可复跑的是上面的 104 项自动化测试。
-
