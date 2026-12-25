@@ -96,6 +96,17 @@ test('client source uses only real DSH theme variables and the verified dock slo
   assert.ok(CLIENT.includes('--dsw-alias-interactive-bg-hover'))
   assert.ok(CLIENT.includes('--dsw-alias-state-warn-primary'))
   const required = ['--dsw-alias-bg-layer-1', '--dsw-alias-border-l2', '--dsw-alias-label-primary', '--dsw-alias-brand-primary']
+  // Primary fills (buttons, switches, radios) must use the platform's paired tokens:
+  // brand-primary is near-white in dark mode, so white text on it is invisible.
+  assert.ok(CLIENT.includes('--dsw-alias-button-primary-fill'))
+  assert.ok(CLIENT.includes('--dsw-alias-label-primary-foreground'))
+  assert.ok(CLIENT.includes('--dsw-alias-button-primary-hover'))
+  assert.ok(CLIENT.includes('dsa-primary'))
+  assert.equal(/background:\s*C\.accent\b/.test(CLIENT), false)
+  assert.equal(/background:\s*(?:enabled|checked)\s*\?\s*C\.accent\b/.test(CLIENT), false)
+  assert.ok(!/accentColor: C\.accent\b/.test(CLIENT))
+  assert.ok(!/background:\s*enabled\s*\?\s*'#fff'/.test(CLIENT))
+
   for (const token of required) assert.ok(CLIENT.includes(token), 'uses real token ' + token)
 })
 

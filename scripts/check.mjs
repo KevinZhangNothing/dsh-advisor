@@ -43,6 +43,15 @@ for (const forbidden of ['@deepseek-ai/', 'conversation.input.dock', 'ctx.slots'
   if (client.includes(forbidden)) fail('client references forbidden/legacy symbol: ' + forbidden)
 }
 if (/^import\s/m.test(client)) fail('client must be a plain browser script loaded through __ModuleLoader__ (no ESM imports)')
+// Filled primary/switch controls must pair button-primary-fill with label-primary-foreground.
+// brand-primary is a FOREGROUND token (near-white in dark mode): using it as a fill makes
+// white-on-white buttons and switches invisible.
+if (!client.includes('--dsw-alias-button-primary-fill')) fail('primary buttons must use button-primary-fill')
+if (!client.includes('--dsw-alias-label-primary-foreground')) fail('primary buttons must use label-primary-foreground')
+if (/background:\s*(?:enabled|checked)\s*\?\s*C\.accent/.test(client)) fail('switch fill must not use C.accent (brand-primary foreground token)')
+if (/background:\s*C\.accent\b/.test(client)) fail('C.accent must not be used as a filled background')
+if (/background:\s*[^,;\n]*C\.accent\b/.test(client) && !/C\.accentBlue/.test(client)) fail('use C.accentBlue for borders, not C.accent as a fill')
+
 const host = readFileSync(join(root, 'lib/index.js'), 'utf8') + readFileSync(join(root, 'lib/consult.js'), 'utf8') + readFileSync(join(root, 'lib/agent-control.js'), 'utf8')
 if (/from ['"]@deepseek-ai\//.test(host)) fail('host runtime must not import @deepseek-ai packages (optional services via ctx)')
 if (!pkg.files.includes('LICENSE')) fail('package files should include LICENSE')
