@@ -142,7 +142,7 @@ Live environment (isolated web profile + real DeepSeek models, driven by headles
 - **Settings → 顾问模式**: page loads, changing the step interval and saving persists `~/.dsh/advisor/settings.json`; reset works.
 - **Auto mode**: the `advisor` tool appears in the live request header.
 
-The browser-driven scripts are local acceptance aids and are not committed; the 104 automated tests are the reproducible part in the repository.
+The browser-driven scripts are local acceptance aids and are not committed; the 105 automated tests are the reproducible part in the repository.
 
 ## License
 
