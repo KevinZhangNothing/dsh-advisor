@@ -94,7 +94,7 @@ git clone https://github.com/KevinZhangNothing/dsh-advisor.git
 cd dsh-advisor
 npm ci
 npm run check   # syntax + manifest + client dependency checks
-npm test        # 104 node:test unit / integration / jsdom UI tests
+npm test        # 105 node:test unit / integration / jsdom UI tests
 ```
 
 - Zero third-party runtime dependencies; the client's only runtime `require` is `react`. React / react-dom / jsdom are test-only devDependencies.
@@ -130,7 +130,7 @@ lib/client.js           Dock + settings page (React.createElement, no JSX)
 
 ## Verification
 
-Automated (reproducible from the repo): `npm test` → **104 passing** (Node v25.5.0; state/store, catalog, transcript trimming, stream runtime, auto/step/time/led binding, HTTP/same-origin/SSE, jsdom client interactions); `npm run check` passes.
+Automated (reproducible from the repo): `npm test` → **105 passing** (Node v25.5.0; state/store, catalog, transcript trimming, stream runtime, auto/step/time/led binding, HTTP/same-origin/SSE, jsdom client interactions); `npm run check` passes.
 
 Live environment (isolated web profile + real DeepSeek models, driven by headless Chrome):
 

@@ -93,7 +93,7 @@ git clone https://github.com/KevinZhangNothing/dsh-advisor.git
 cd dsh-advisor
 npm ci
 npm run check   # 语法 + 包清单 + 客户端依赖检查
-npm test        # 104 项 node:test 单元 / 集成 / jsdom UI 测试
+npm test        # 105 项 node:test 单元 / 集成 / jsdom UI 测试
 ```
 
 - 运行时代码零第三方依赖；客户端只有 `require("react")` 一个运行时依赖。React / react-dom / jsdom 只是测试 devDependencies。
@@ -139,7 +139,7 @@ lib/client.js           Dock + 设置页（React.createElement，无 JSX）
 
 ## 实测记录（2026-12-25，DSH 0.3.0-rc.5，macOS）
 
-自动化（仓库内可复跑）：`npm test` → **104 项全通过**（Node v25.5.0；状态/存储、模型目录、转录裁剪、流式运行时、auto/step/time/led 绑定、HTTP/同源/SSE、jsdom 客户端交互）；`npm run check` 通过。
+自动化（仓库内可复跑）：`npm test` → **105 项全通过**（Node v25.5.0；状态/存储、模型目录、转录裁剪、流式运行时、auto/step/time/led 绑定、HTTP/同源/SSE、jsdom 客户端交互）；`npm run check` 通过。
 
 真实环境（独立的 `advisor-live` Web profile + 真实 DeepSeek 模型，headless Chrome 驱动界面；不改动用户的 desktop profile）：
 
@@ -151,4 +151,4 @@ lib/client.js           Dock + 设置页（React.createElement，无 JSX）
 - **设置 → 顾问模式**：页面加载、修改按步间隔为 6 并保存成功，`~/.dsh/advisor/settings.json` 落盘为 6；恢复 5 成功。
 - **按需**：真实会话的 request header 中可见已注册的 `advisor` 工具（35 个工具中的一个）。
 
-> 这些浏览器驱动脚本只用于本地验收，未放进仓库；仓库内可复跑的是上面的 104 项自动化测试。
+> 这些浏览器驱动脚本只用于本地验收，未放进仓库；仓库内可复跑的是上面的 105 项自动化测试。
